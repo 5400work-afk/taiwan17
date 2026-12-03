@@ -39,6 +39,20 @@
     matchAttempts: 0
   };
 
+  let activeGreetingAudio = null;
+
+  function stopGreetingAudio() {
+    if (activeGreetingAudio) {
+      try {
+        activeGreetingAudio.pause();
+        activeGreetingAudio.currentTime = 0;
+      } catch (err) {
+        // 略過停止音訊錯誤
+      }
+      activeGreetingAudio = null;
+    }
+  }
+
   /* -------------------- 工具函式 -------------------- */
   function loadStampedIds() {
     try {
@@ -316,6 +330,7 @@
     const tribe = TRIBES.find((t) => t.id === tribeId);
     if (!tribe) return;
 
+    stopGreetingAudio();
     state.currentModalTribeId = tribeId;
     state.currentModalTopic = topicKey || "culture";
 
@@ -326,6 +341,7 @@
   }
 
   function closeTribeModal() {
+    stopGreetingAudio();
     document.getElementById("tribeModal").classList.add("hidden");
     document.body.style.overflow = "";
     state.currentModalTribeId = null;
@@ -361,7 +377,11 @@
           <span>—— 唸起來像：<strong>${escapeHtml(tribe.greeting.phonetic)}</strong></span>
           <div style="font-size:0.85rem;color:#78350F;">${escapeHtml(tribe.greeting.meaning)}</div>
         </div>
-        <button class="say-hello-btn" id="speakGreetingBtn">🔊 聽聽看怎麼說</button>
+        ${
+          tribe.greeting.audioFile
+            ? `<button class="say-hello-btn" id="speakGreetingBtn" type="button">🔊 聽真人族語發音</button>`
+            : `<a class="say-hello-btn say-hello-link" href="${escapeHtml(tribe.greeting.externalAudioUrl || "#")}" target="_blank" rel="noopener noreferrer">📖 西拉雅語官方教材與發音</a>`
+        }
       </div>
 
       <div class="detail-tabs" role="tablist" aria-label="族群文化七大主題">
@@ -407,23 +427,38 @@
       });
     });
 
-    // 綁定族語語音提示
-    document.getElementById("speakGreetingBtn").addEventListener("click", () => {
-      playGentleChime();
-      if ("speechSynthesis" in window) {
-        try {
-          window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(
-            `${tribe.name}的打招呼方式是：${tribe.greeting.phonetic}`
-          );
-          utter.lang = "zh-TW";
-          utter.rate = 0.92;
-          window.speechSynthesis.speak(utter);
-        } catch (err) {
-          // 略過語音錯誤
+    // 綁定真人原住民族語音檔播放（只念原住民族語，不使用中文合成語音）
+    const speakBtn = document.getElementById("speakGreetingBtn");
+    if (speakBtn && tribe.greeting.audioFile) {
+      speakBtn.addEventListener("click", () => {
+        stopGreetingAudio();
+        const audio = new Audio(tribe.greeting.audioFile);
+        activeGreetingAudio = audio;
+        speakBtn.classList.add("is-playing");
+        speakBtn.textContent = "🔊 播放族語原音中…";
+
+        const resetBtn = () => {
+          if (activeGreetingAudio === audio) {
+            activeGreetingAudio = null;
+          }
+          speakBtn.classList.remove("is-playing");
+          speakBtn.textContent = "🔊 聽真人族語發音";
+        };
+
+        audio.addEventListener("ended", resetBtn);
+        audio.addEventListener("error", () => {
+          resetBtn();
+          speakBtn.textContent = "⚠️ 音檔載入失敗，請重試";
+        });
+
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {
+            resetBtn();
+          });
         }
-      }
-    });
+      });
+    }
 
     // 綁定蓋章按鈕
     document.getElementById("stampTribeBtn").addEventListener("click", () => {

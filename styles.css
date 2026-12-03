@@ -136,6 +136,32 @@ body {
   box-shadow: 0 4px 12px rgba(26, 107, 92, 0.28);
 }
 
+.nav-divider {
+  width: 1px;
+  height: 26px;
+  background: var(--border);
+  margin: 0 4px;
+  align-self: center;
+}
+
+.nav-btn-sources {
+  background: #FFFBEB;
+  border-color: #FDE68A;
+  color: #92400E;
+}
+
+.nav-btn-sources:hover {
+  background: #FEF3C7;
+  color: #78350F;
+}
+
+.nav-btn-sources.active {
+  background: #B45309;
+  border-color: #B45309;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(180, 83, 9, 0.28);
+}
+
 /* ---------- 探險護照進度列 ---------- */
 .passport-bar {
   background: linear-gradient(90deg, #F0FDF4, #FEFCE8);
@@ -1473,6 +1499,34 @@ body {
   background: #FFFFFF;
 }
 
+/* ---------- 語音按鈕狀態與資料來源頁 ---------- */
+.say-hello-btn.is-playing {
+  background: #1A6B5C;
+  box-shadow: 0 0 0 4px rgba(26, 107, 92, 0.2);
+}
+
+.say-hello-link {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  background: #0F766E;
+}
+
+.say-hello-link:hover {
+  background: #115E59;
+}
+
+.sources-intro {
+  border-left: 6px solid #D97706;
+  margin-bottom: 18px;
+}
+
+.sources-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
 /* ---------- 響應式調整 ---------- */
 @media (max-width: 980px) {
   .hero-banner {
@@ -1484,7 +1538,8 @@ body {
   .map-panel {
     position: static;
   }
-  .teacher-grid {
+  .teacher-grid,
+  .sources-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -1505,4 +1560,90 @@ body {
   .match-grid {
     grid-template-columns: 1fr;
   }
+  .nav-divider {
+    display: none;
+  }
+}
+
+.source-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.source-item {
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.source-item p {
+  margin: 6px 0 10px;
+  font-size: 0.9rem;
+  color: var(--ink-mid);
+  line-height: 1.55;
+}
+
+.source-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.source-head strong {
+  font-size: 1rem;
+  color: var(--ink-dark);
+}
+
+.source-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #E0F2FE;
+  color: #0369A1;
+}
+
+.source-tag.audio-tag {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.source-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.source-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--teal);
+  background: var(--teal-soft);
+  padding: 5px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.source-link:hover {
+  background: #CCEBE4;
+  transform: translateY(-1px);
+}
+
+.source-link.secondary {
+  background: #F1F5F9;
+  color: var(--ink-mid);
+}
+
+.source-link.secondary:hover {
+  background: #E2E8F0;
 }

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>島嶼尋根：臺灣原住民族 17 族探險圖鑑（國小五年級互動教學網）</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 頂部導覽列與探險護照進度條 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand" role="button" tabindex="0" id="brandHomeBtn" title="回到首頁">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="42" height="42">
+            <circle cx="24" cy="24" r="22" fill="#1A6B5C" />
+            <polygon points="24,6 34,24 24,42 14,24" fill="#F59E0B" opacity="0.9" />
+            <polygon points="24,13 30,24 24,35 18,24" fill="#FAF7F2" />
+            <circle cx="24" cy="24" r="4" fill="#C84B31" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>島嶼尋根：臺灣原住民族 17 族探險圖鑑</h1>
+          <p class="subtitle">2026 年最新版（含第 17 族西拉雅族）｜專為國小五年級設計</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="主要學習模式">
+        <button class="nav-btn active" data-view="explore" id="navExplore">
+          <span class="nav-icon">🗺️</span> 地圖與圖鑑
+        </button>
+        <button class="nav-btn" data-view="compare" id="navCompare">
+          <span class="nav-icon">🔍</span> 文化比一比
+        </button>
+        <button class="nav-btn" data-view="game" id="navGame">
+          <span class="nav-icon">🏆</span> 小勇士闖關
+        </button>
+        <button class="nav-btn" data-view="teacher" id="navTeacher">
+          <span class="nav-icon">📚</span> 學習指南
+        </button>
+      </nav>
+    </div>
+
+    <!-- 探險護照進度條 -->
+    <div class="passport-bar">
+      <div class="passport-inner">
+        <div class="passport-status">
+          <span class="passport-badge" id="passportRankIcon">🌱</span>
+          <div>
+            <span class="passport-label">我的探險護照：</span>
+            <strong id="passportRankText">新手小旅人</strong>
+            <span class="passport-count">（已收集 <strong id="collectedCount">0</strong> / 17 族印章）</span>
+          </div>
+        </div>
+        <div class="progress-track" aria-label="17族探索進度">
+          <div class="progress-fill" id="passportProgressFill" style="width: 0%;"></div>
+        </div>
+        <button class="passport-reset-btn" id="openPassportModalBtn" title="查看收集到的所有部落印章">
+          🎖️ 查看印章冊
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- ==================== 視圖一：地圖與 17 族圖鑑 ==================== -->
+    <section id="view-explore" class="view-section active">
+      <!-- 歡迎橫幅與快速介紹 -->
+      <div class="hero-banner">
+        <div class="hero-content">
+          <span class="hero-pill">✨ 2026 年最新圖示版</span>
+          <h2>一起認識臺灣的 17 個原住民族！</h2>
+          <div class="hero-bullets">
+            <span>🏝️ <strong>第 17 族誕生：</strong>西拉雅族於 2026 年 7 月正式正名！</span>
+            <span>📖 <strong>七大寶藏：</strong>文化、祭儀、傳說、服飾、器物、食物、產業一次看懂！</span>
+          </div>
+        </div>
+        <div class="hero-quick-tip">
+          <div class="tip-title">🎯 探險 3 步驟</div>
+          <ol>
+            <li>🗺️ 點地圖光點或部落卡片</li>
+            <li>🔊 聽一句族語＋看圖示重點</li>
+            <li>🎖️ 集滿 17 個探險印章！</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- 篩選與搜尋工具列 -->
+      <div class="filter-toolbar">
+        <div class="region-filters" role="group" aria-label="依地區篩選族群">
+          <button class="filter-chip active" data-region="all">全部 17 族</button>
+          <button class="filter-chip" data-region="north">🌲 北部山林</button>
+          <button class="filter-chip" data-region="central">⛰️ 中部山湖</button>
+          <button class="filter-chip" data-region="east">🌊 東部海岸與縱谷</button>
+          <button class="filter-chip" data-region="south">☀️ 南部山區與平原</button>
+          <button class="filter-chip" data-region="island">🐟 離島海洋</button>
+          <button class="filter-chip highlight-chip" data-region="new2026">⭐ 2026 新正名第17族</button>
+        </div>
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔎</span>
+          <input
+            type="search"
+            id="tribeSearchInput"
+            placeholder="搜尋族名或關鍵字（如：飛魚、百步蛇、西拉雅）"
+            aria-label="搜尋族群或關鍵字"
+          />
+        </div>
+      </div>
+
+      <!-- 主內容雙欄：互動臺灣地圖 + 17 族卡片網格 -->
+      <div class="explore-grid">
+        <!-- 左欄：互動式臺灣 SVG 地圖 -->
+        <aside class="map-panel" aria-label="臺灣原住民族分布互動地圖">
+          <div class="panel-header">
+            <h3>🗺️ 臺灣族群分布地圖</h3>
+            <span class="panel-hint">點點看地圖上的光點！</span>
+          </div>
+          <div class="taiwan-map-wrap">
+            <svg id="taiwanMapSvg" viewBox="0 0 360 520" class="taiwan-map-svg" role="img" aria-label="臺灣及蘭嶼族群分布地圖">
+              <defs>
+                <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#E0F2FE" />
+                  <stop offset="100%" stop-color="#BAE6FD" />
+                </linearGradient>
+                <linearGradient id="landGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#D9F99D" />
+                  <stop offset="50%" stop-color="#BEF264" />
+                  <stop offset="100%" stop-color="#86EFAC" />
+                </linearGradient>
+                <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+                  <feDropShadow dx="2" dy="4" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.14" />
+                </filter>
+              </defs>
+
+              <!-- 海洋背景與經緯格線裝飾 -->
+              <rect x="0" y="0" width="360" height="520" rx="18" fill="url(#seaGrad)" />
+              <g stroke="#7DD3FC" stroke-width="0.8" stroke-dasharray="4 4" opacity="0.7">
+                <line x1="0" y1="130" x2="360" y2="130" />
+                <line x1="0" y1="260" x2="360" y2="260" />
+                <line x1="0" y1="390" x2="360" y2="390" />
+                <line x1="120" y1="0" x2="120" y2="520" />
+                <line x1="240" y1="0" x2="240" y2="520" />
+              </g>
+
+              <!-- 指南針 -->
+              <g transform="translate(46, 52)">
+                <circle cx="0" cy="0" r="19" fill="#FFFFFF" opacity="0.88" stroke="#0284C7" stroke-width="1.5" />
+                <polygon points="0,-14 4,-2 0,-5 -4,-2" fill="#DC2626" />
+                <polygon points="0,14 4,2 0,5 -4,2" fill="#64748B" />
+                <text x="0" y="-17" text-anchor="middle" font-size="9" font-weight="bold" fill="#0369A1">N</text>
+              </g>
+
+              <!-- 臺灣本島輪廓 (風格化清晰教學版) -->
+              <path
+                d="M212,42 C226,44 244,54 252,68 C260,82 252,96 248,112 C243,132 238,158 232,188 C227,214 218,248 214,282 C210,316 202,350 192,380 C184,405 178,430 175,456 C172,472 162,478 154,472 C145,465 142,442 134,424 C122,398 104,376 92,348 C82,324 76,298 78,270 C80,242 86,214 96,184 C106,154 120,126 138,100 C156,74 176,54 196,44 C202,41 207,41 212,42 Z"
+                fill="url(#landGrad)"
+                stroke="#4D7C0F"
+                stroke-width="2.5"
+                filter="url(#softShadow)"
+              />
+
+              <!-- 中央山脈示意紋理 -->
+              <g fill="none" stroke="#65A30D" stroke-width="1.8" stroke-linecap="round" opacity="0.45">
+                <path d="M188,92 L178,108 L194,108" />
+                <path d="M174,148 L163,166 L181,166" />
+                <path d="M166,204 L154,224 L174,224" />
+                <path d="M158,266 L146,286 L166,286" />
+                <path d="M150,330 L138,350 L158,350" />
+              </g>
+
+              <!-- 日月潭小水滴標記 -->
+              <ellipse cx="145" cy="212" rx="7" ry="5" fill="#0EA5E9" stroke="#FFFFFF" stroke-width="1.2" />
+
+              <!-- 蘭嶼 (島嶼放大框) -->
+              <g transform="translate(278, 396)">
+                <rect x="-34" y="-34" width="68" height="68" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5" stroke-dasharray="4 3" />
+                <path d="M-12,-8 C-4,-16 8,-14 14,-4 C18,4 12,15 2,16 C-8,17 -16,6 -12,-8 Z" fill="#A3E635" stroke="#4D7C0F" stroke-width="2" />
+                <text x="0" y="28" text-anchor="middle" font-size="11" font-weight="bold" fill="#0369A1">蘭嶼</text>
+              </g>
+
+              <!-- 族群互動座標點由 JS 動態注入 -->
+              <g id="mapPinsLayer"></g>
+
+              <!-- 海洋標籤 -->
+              <text x="300" y="180" text-anchor="middle" font-size="12" fill="#0369A1" opacity="0.7" font-weight="600">太平洋</text>
+              <text x="48" y="235" text-anchor="middle" font-size="12" fill="#0369A1" opacity="0.7" font-weight="600">臺灣海峽</text>
+            </svg>
+          </div>
+          <div class="map-legend">
+            <span><i class="dot-legend normal"></i> 傳統 16 族</span>
+            <span><i class="dot-legend new17"></i> 2026 第 17 族（西拉雅族）</span>
+            <span><i class="dot-legend stamped"></i> 已蓋章探索</span>
+          </div>
+          <div id="mapPreviewBox" class="map-preview-box">
+            👆 把滑鼠移到地圖光點上，或直接點擊，就能馬上認識該族群！
+          </div>
+        </aside>
+
+        <!-- 右欄：17 族卡片列表 -->
+        <div class="cards-panel">
+          <div class="cards-header">
+            <h3>📖 17 個原住民族寶藏卡（<span id="visibleCount">17</span> 族）</h3>
+            <span class="cards-tip">點擊任一張卡片開始探險</span>
+          </div>
+          <div id="tribeCardsGrid" class="tribe-cards-grid">
+            <!-- JS 動態生成 -->
+          </div>
+          <div id="emptySearchState" class="empty-state hidden">
+            <div class="empty-emoji">🔍</div>
+            <p>找不到符合條件的族群，試試看別的關鍵字，或點選「全部 17 族」！</p>
+            <button class="btn-secondary" id="resetFilterBtn">顯示全部 17 族</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 視圖二：文化比一比 ==================== -->
+    <section id="view-compare" class="view-section">
+      <div class="section-intro-card">
+        <h2>🔍 文化超級比一比</h2>
+        <p>選出兩個你感興趣的原住民族，一起來比較他們的祭儀、服飾、美食、器物與產業有什麼不一樣，又有什麼共通的智慧！</p>
+      </div>
+
+      <div class="compare-controls">
+        <div class="compare-picker">
+          <label for="compareSelectA">第一位好朋友：</label>
+          <select id="compareSelectA"></select>
+        </div>
+        <div class="compare-vs" aria-hidden="true">VS</div>
+        <div class="compare-picker">
+          <label for="compareSelectB">第二位好朋友：</label>
+          <select id="compareSelectB"></select>
+        </div>
+        <button class="btn-primary" id="randomCompareBtn">🎲 隨機配對兩族</button>
+      </div>
+
+      <div id="compareBoard" class="compare-board">
+        <!-- JS 動態生成比較表格 -->
+      </div>
+    </section>
+
+    <!-- ==================== 視圖三：小勇士闖關 ==================== -->
+    <section id="view-game" class="view-section">
+      <div class="section-intro-card">
+        <h2>🏆 部落小勇士闖關挑戰</h2>
+        <p>讀完圖鑑後，快來測試看看你有多了解臺灣的 17 個原住民族！共有兩種好玩的挑戰等著你喔！</p>
+      </div>
+
+      <div class="game-mode-tabs">
+        <button class="game-tab active" data-game="quiz" id="tabQuizGame">📝 知識大考驗（10題）</button>
+        <button class="game-tab" data-game="match" id="tabMatchGame">🧩 文化寶物配對挑戰</button>
+      </div>
+
+      <!-- 小遊戲 A：選擇題大考驗 -->
+      <div id="quizGamePanel" class="game-panel active">
+        <div class="quiz-box" id="quizBox">
+          <!-- JS 動態控制測驗流程 -->
+        </div>
+      </div>
+
+      <!-- 小遊戲 B：文化寶物配對 -->
+      <div id="matchGamePanel" class="game-panel">
+        <div class="match-box" id="matchBox">
+          <!-- JS 動態生成配對挑戰 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 視圖四：老師與同學學習指南 ==================== -->
+    <section id="view-teacher" class="view-section">
+      <div class="teacher-grid">
+        <article class="guide-card full-span">
+          <h2>📚 為什麼現在是「17 族」？（2026 最新版）</h2>
+          <div class="timeline-strip">
+            <div class="t-step"><span>🕰️ 2001–2014</span> 陸續正名至 16 族（邵、噶瑪蘭、太魯閣、撒奇萊雅、賽德克、拉阿魯哇、卡那卡那富族）</div>
+            <div class="t-step"><span>⚖️ 2022 年</span> 憲法法庭判決保障平埔原住民族身分認同權</div>
+            <div class="t-step"><span>📜 2025 年 10 月</span> 通過《平埔原住民族群身分法》</div>
+            <div class="t-step highlight"><span>⭐ 2026 年 7 月 30 日</span> <strong>西拉雅族</strong>正式核定為臺灣第 17 族！</div>
+          </div>
+        </article>
+
+        <article class="guide-card">
+          <h3>🏫 五年級 3 大觀察重點</h3>
+          <ul class="icon-list">
+            <li><span>🌈</span> <strong>尊重多元：</strong>每一族都有獨特的語言、服飾與信仰，彼此平等尊重。</li>
+            <li><span>⛰️</span> <strong>環境與生活：</strong>比較住海邊、高山、湖畔、平原的族群，食物與房子有什麼不同？</li>
+            <li><span>🌱</span> <strong>文化傳承：</strong>年輕族人用心找回族語、織布與祭儀，需要大家一起支持！</li>
+          </ul>
+        </article>
+
+        <article class="guide-card">
+          <h3>💬 課堂討論小問題</h3>
+          <ul class="icon-list">
+            <li><span>🔥</span> 你最想認識哪一個祭儀？參觀時要遵守哪些禮貌？</li>
+            <li><span>👘</span> 找一找，哪些族群衣服上都有「菱形紋」或「花環」？</li>
+            <li><span>☕</span> 現代部落發展出哪些新產業？（如咖啡、生態旅遊、文創）</li>
+          </ul>
+        </article>
+
+        <article class="guide-card full-span">
+          <h3>📋 臺灣原住民族 17 族快查表</h3>
+          <div id="directoryTableWrap" class="directory-table-wrap">
+            <!-- JS 動態生成 17 族快查表 -->
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 部落詳細探險視窗 (Modal) ==================== -->
+  <div id="tribeModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTribeName">
+    <div class="modal-dialog">
+      <button class="modal-close-btn" id="closeTribeModalBtn" aria-label="關閉視窗">✕</button>
+      <div id="modalBodyContent" class="modal-content-scroll">
+        <!-- JS 動態注入族群詳細內容 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 探險護照印章冊視窗 ==================== -->
+  <div id="passportModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="passportModalTitle">
+    <div class="modal-dialog passport-dialog">
+      <button class="modal-close-btn" id="closePassportModalBtn" aria-label="關閉印章冊">✕</button>
+      <div class="passport-modal-header">
+        <h2 id="passportModalTitle">🎖️ 我的 17 族文化探險護照</h2>
+        <p>每讀完一個族群的故事並按下「蓋下探險印章」，就可以點亮該族群的徽章喔！</p>
+      </div>
+      <div id="passportStampsGrid" class="passport-stamps-grid">
+        <!-- JS 動態生成 -->
+      </div>
+      <div class="passport-modal-footer">
+        <button class="btn-outline-danger" id="resetProgressBtn">🔄 清除紀錄重新探險</button>
+        <button class="btn-primary" id="closePassportDoneBtn">繼續探險</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>島嶼尋根：臺灣原住民族 17 族互動教學網｜適合國小五年級社會與多元文化教育使用｜2026 年版</p>
+  </footer>
+
+  <!-- 採用標準 script 標籤載入，確保直接雙擊 index.html (file://) 也能 100% 順暢運作 -->
+  <script src="data/tribes.js"></script>
+  <script src="data/quizzes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
